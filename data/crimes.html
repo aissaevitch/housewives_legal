@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Housewives_web_mobile_map</title>
+    <link rel='stylesheet' href='https://api.mapbox.com/mapbox-gl-js/v2.21.0/mapbox-gl.css'><link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!-- Map container -->
+<div id="map" style="width: 100%; height: 100%;"></div>
+
+<!-- Bottom city buttons -->
+<div id="city-buttons"></div>
+
+<!-- Fullscreen popup overlay -->
+<div id="fullscreen-popup" aria-hidden="true">
+  <div class="popup-sheet">
+    <button class="close-btn" aria-label="Close popup">✕</button>
+    <div id="popup-content"></div> <!-- THIS MUST EXIST -->
+  </div>
+</div>
+
+<!-- Mapbox JS -->
+<script src="https://api.mapbox.com/mapbox-gl-js/v3.17.0/mapbox-gl.js"></script>
+<link href="https://api.mapbox.com/mapbox-gl-js/v3.17.0/mapbox-gl.css" rel="stylesheet">
+
+<!-- Your JS code comes AFTER the HTML -->
+<script src="your-script.js"></script>
+    <script src='https://api.mapbox.com/mapbox-gl-js/v2.21.0/mapbox-gl.js'></script><script  src="./script.js"></script>
+
+  </body>
+  
+</html>

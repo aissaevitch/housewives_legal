@@ -1,0 +1,191 @@
+/* ===== Universal Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: Lato, sans-serif;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+#fullscreen-popup {
+  position: fixed;
+  inset: 0;
+  display: none;              /* ← ONLY none here */
+  justify-content: center;
+  align-items: center;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(12px);
+  z-index: 10000;
+}
+
+
+/* ===== Popup Sheet (FULLSCREEN EVERYWHERE) ===== */
+.popup-sheet {
+  width: 100vw;
+  height: 100vh;
+  background: rgba(75,0,130,0.98);
+  color: white;
+  padding: 24px;
+  overflow-y: auto;
+  position: relative;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ===== Close Button ===== */
+.popup-sheet .close-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  font-size: 2rem;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  z-index: 10001;
+}
+
+/* ===== Text Styling ===== */
+h3 {
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+}
+
+p {
+  font-size: 0.95rem;
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+
+/* ===== Dropdowns inside popup ===== */
+.popup-sheet select,
+.popup-sheet select option {
+  font-size: 1rem;
+  padding: 10px;
+  margin-bottom: 12px;
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.3);
+  background-color: rgba(60,0,110,0.95);
+  color: white;
+  appearance: none;
+}
+
+/* ===== Citation link ===== */
+.popup-sheet a {
+  color: white !important;
+  text-decoration: underline;
+}
+
+/* ===== Bottom City Buttons ===== */
+#city-buttons {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.95);
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+  overflow-x: auto;
+  z-index: 9999;
+}
+
+#city-buttons button {
+  padding: 12px 18px;
+  border-radius: 24px;
+  background-color: #6a0dad;
+  color: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+  white-space: nowrap;
+  border: none;
+}
+
+#city-buttons button:hover {
+  background-color: #4b0082;
+}
+
+/* ===== iPhone Safe Areas ===== */
+@supports (padding: env(safe-area-inset-top)) {
+  .popup-sheet {
+    padding:
+      calc(24px + env(safe-area-inset-top))
+      calc(24px + env(safe-area-inset-right))
+      calc(24px + env(safe-area-inset-bottom))
+      calc(24px + env(safe-area-inset-left));
+  }
+}
+
+/* ============================= */
+/* 📱 PHONE TEXT SCALING ONLY */
+/* ============================= */
+
+@media (max-width: 600px) {
+
+  /* Popup main text */
+  .popup-sheet {
+    font-size: 1.15rem;       /* base text size */
+    line-height: 1.6;
+  }
+
+  /* Popup headings */
+  .popup-sheet h3 {
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+  }
+
+  /* Paragraphs inside popup */
+  .popup-sheet p {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+  }
+
+  /* Dropdown labels */
+  .popup-sheet label {
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  /* Dropdown selects */
+  .popup-sheet select {
+    font-size: 1.15rem;
+    padding: 14px;
+    min-height: 52px;         /* thumb-friendly */
+  }
+
+  /* Dropdown options (Android especially) */
+  .popup-sheet option {
+    font-size: 1.1rem;
+  }
+
+  /* Close button (bigger & easier to hit) */
+  .popup-sheet .close-btn {
+    font-size: 2.4rem;
+    width: 52px;
+    height: 52px;
+  }
+
+  /* Citation link ("Source") */
+  .popup-sheet a {
+    font-size: 1.05rem;
+  }
+
+  /* Bottom city buttons */
+  #city-buttons button {
+    font-size: 1.1rem;
+    padding: 14px 20px;
+    min-height: 52px;
+  }
+}
